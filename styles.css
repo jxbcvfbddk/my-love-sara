@@ -516,20 +516,30 @@ body {
 
 .gift-trigger {
   position: relative;
+  width: 210px;
+  height: 156px;
+  display: grid;
+  place-items: center;
   background: transparent;
   border: none;
   padding: 0;
   cursor: pointer;
-  margin: 4px 0 14px;
+  margin: 8px 0 14px;
   transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .gift-ring {
   position: absolute;
-  inset: 4px 12px;
+  top: 50%;
+  left: 50%;
+  width: 156px;
+  height: 156px;
+  margin-top: -78px;
+  margin-left: -78px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(227, 66, 110, 0.32);
+  border: 1.5px dashed rgba(227, 66, 110, 0.34);
   animation: slowSpin 18s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes slowSpin {
@@ -538,9 +548,14 @@ body {
 
 .gift-aura {
   position: absolute;
-  inset: 10px 18px;
+  top: 50%;
+  left: 50%;
+  width: 186px;
+  height: 150px;
+  transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(255, 165, 196, 0.55) 0%, transparent 72%);
   border-radius: 50%;
+  pointer-events: none;
 }
 
 .gift-trigger:hover {
@@ -554,8 +569,10 @@ body {
 .gift-img {
   position: relative;
   z-index: 1;
-  width: 208px;
+  width: 204px;
   height: auto;
+  max-height: 148px;
+  object-fit: contain;
   display: block;
   filter: drop-shadow(0 12px 22px rgba(155, 65, 95, 0.18));
 }
